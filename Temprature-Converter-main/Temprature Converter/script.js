@@ -1,9 +1,25 @@
 const calculatetemp = ()=>
 {
-    const input = document.getElementById("temp").value;
+    const tempInput = document.getElementById("temp");
     const select = document.getElementById("tempdiff");
-    const option = tempdiff.options[select.selectedIndex].value;
-    
+    const show = document.getElementById("show");
+
+    if(!tempInput || !select || !show)
+    {
+        console.error("Temperature converter: required element(s) missing from the page");
+        alert("Something went wrong loading the converter. Please refresh the page.");
+        return;
+    }
+
+    const showError = (message)=>
+    {
+        show.textContent = ` ${message} `;
+        alert(message);
+    }
+
+    const option = select.value;
+    const input = parseFloat(tempInput.value);
+
     const celtofah = (cel)=>
     {
         let fah = Math.round((cel * 9/5) + 32);
@@ -16,18 +32,27 @@ const calculatetemp = ()=>
         return cel;
     }
 
-    let result;
-
     if(option === "")
     {
-        alert("Please select the temprature");
-    }else if(option === "cel")
+        showError("Please select the temprature");
+        return;
+    }
+
+    if(tempInput.value.trim() === "" || Number.isNaN(input))
+    {
+        showError("Please enter a valid number");
+        return;
+    }
+
+    let result;
+
+    if(option === "cel")
     {
         result = celtofah(input);
-        document.getElementById("show").innerHTML = ` ${result} °Fahrenheit `;
+        show.innerHTML = ` ${result} °Fahrenheit `;
     }else{
         result = fahtocel(input);
-        document.getElementById("show").innerHTML = ` ${result} °Celcius `;
+        show.innerHTML = ` ${result} °Celcius `;
     }
 }
 
