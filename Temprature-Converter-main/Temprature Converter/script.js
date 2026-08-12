@@ -1,8 +1,8 @@
 const calculatetemp = ()=>
 {
-    const input = document.getElementById("temp").value;
+    const input = parseFloat(document.getElementById("temp").value);
     const select = document.getElementById("tempdiff");
-    const option = tempdiff.options[select.selectedIndex].value;
+    const option = select.options[select.selectedIndex].value;
     
     const celtofah = (cel)=>
     {
@@ -21,13 +21,16 @@ const calculatetemp = ()=>
     if(option === "")
     {
         alert("Please select the temprature");
+    }else if(Number.isNaN(input))
+    {
+        alert("Please enter a valid number");
     }else if(option === "cel")
     {
         result = celtofah(input);
-        document.getElementById("show").innerHTML = ` ${result} °Fahrenheit `;
+        document.getElementById("show").textContent = ` ${result} °Fahrenheit `;
     }else{
         result = fahtocel(input);
-        document.getElementById("show").innerHTML = ` ${result} °Celcius `;
+        document.getElementById("show").textContent = ` ${result} °Celcius `;
     }
 }
 
