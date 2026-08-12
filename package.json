@@ -1,0 +1,19 @@
+{
+  "name": "temprature-converter",
+  "version": "1.0.0",
+  "description": "Temperature converter between Celsius and Fahrenheit",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "Temprature-Converter-main/**/*.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}

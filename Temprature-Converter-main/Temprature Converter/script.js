@@ -1,20 +1,20 @@
+const celtofah = (cel)=>
+{
+    let fah = Math.round((cel * 9/5) + 32);
+    return fah;
+}
+
+const fahtocel = (fah)=>
+{
+    let cel = Math.round((fah - 32) * 5/9);
+    return cel;
+}
+
 const calculatetemp = ()=>
 {
     const input = document.getElementById("temp").value;
     const select = document.getElementById("tempdiff");
-    const option = tempdiff.options[select.selectedIndex].value;
-    
-    const celtofah = (cel)=>
-    {
-        let fah = Math.round((cel * 9/5) + 32);
-        return fah;
-    }
-
-    const fahtocel = (fah)=>
-    {
-        let cel = Math.round((fah - 32) * 5/9);
-        return cel;
-    }
+    const option = select.options[select.selectedIndex].value;
 
     let result;
 
@@ -29,6 +29,11 @@ const calculatetemp = ()=>
         result = fahtocel(input);
         document.getElementById("show").innerHTML = ` ${result} °Celcius `;
     }
+}
+
+if (typeof module !== "undefined" && module.exports)
+{
+    module.exports = { celtofah, fahtocel, calculatetemp };
 }
 
 // const calculate2 = ()=>
